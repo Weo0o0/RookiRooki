@@ -1,2 +1,3 @@
 data/
+data_backup_*/
 __pycache__/
