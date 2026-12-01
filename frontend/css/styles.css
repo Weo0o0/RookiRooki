@@ -1,0 +1,47 @@
+/* ==========================================
+ * Mini-SIEM SOC 대시보드 커스텀 스타일
+ * - 공격 경로 흐름 애니메이션 (.flow-line)
+ * - C2 방향 미정 점멸 애니메이션 (.c2-blink-line)
+ * - OSI 7계층 공격 감지 계층 펄스 (.layer-pulse)
+ * - 접근성 prefers-reduced-motion 대응
+ * ========================================== */
+
+/* 신호 흐름 애니메이션 (stroke-dashoffset) */
+@keyframes flowStroke {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+.flow-line {
+  stroke-dasharray: 6 3;
+  animation: flowStroke 1.2s linear infinite;
+}
+
+/* C2 방향 미정 점멸 애니메이션 (주기 1.3초, 초당 3회 미만 안전 주기) */
+@keyframes c2Blink {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.25; }
+}
+.c2-blink-line {
+  stroke-dasharray: 4 4;
+  animation: c2Blink 1.3s ease-in-out infinite;
+}
+
+/* OSI 7계층 공격 감지 계층 깜빡임 (주기 1.4초, 초당 3회 미만 안전 주기) */
+@keyframes layerSevPulse {
+  0%, 100% { opacity: 1; filter: brightness(1); }
+  50% { opacity: 0.55; filter: brightness(1.25); }
+}
+.layer-pulse {
+  animation: layerSevPulse 1.4s ease-in-out infinite;
+}
+
+/* 접근성: prefers-reduced-motion 설정 시 애니메이션 비활성화 */
+@media (prefers-reduced-motion: reduce) {
+  .flow-line,
+  .c2-blink-line,
+  .layer-pulse {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+}
