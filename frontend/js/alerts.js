@@ -101,6 +101,9 @@ function renderAlertTable() {
     const actionBadge = (actionStatus === "ISOLATED" || actionStatus === "GUIDE_ONLY")
       ? `<span class="inline-flex mt-1 px-1.5 py-0.5 rounded border text-[10px] ${actionStyle}">${escapeHtml(getActionStatusLabel(actionStatus))}</span>`
       : "";
+    const practiceBadge = typeof getPracticeRowBadgeHtml === "function"
+      ? getPracticeRowBadgeHtml(alert.id)
+      : "";
 
     return `
       <tr data-alert-id="${escapeHtml(alert.id)}" class="cursor-pointer transition ${rowBg}">
@@ -115,7 +118,7 @@ function renderAlertTable() {
         </td>
         <td class="px-3 py-3 whitespace-nowrap">
           <span class="inline-flex px-1.5 py-0.5 rounded border text-[10px] font-bold ${verdictStyle}">${escapeHtml(getVerdictLabel(verdict))}</span>
-          ${actionBadge}
+          ${actionBadge}${practiceBadge}
         </td>
       </tr>
     `;

@@ -28,6 +28,7 @@ function initApp() {
   document.getElementById("mockDataset").addEventListener("change", (e) => {
     setMockDataset(e.target.value);
     clearDetailPanel();
+    if (typeof onEducationDatasetChanged === "function") onEducationDatasetChanged();
     if (!isLiveMode) fetchDashboardData();
   });
   document.getElementById("btnMockMode").addEventListener("click", switchToMockMode);
@@ -44,6 +45,7 @@ function initApp() {
   initVisualizationHandlers();
   initAnalyticsHandlers();
   initNotificationHandlers();
+  if (typeof initEducationHandlers === "function") initEducationHandlers();
 
   // 초기 데이터 로드 및 5초 폴링 시작
   startPolling();

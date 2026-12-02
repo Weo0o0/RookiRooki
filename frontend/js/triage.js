@@ -25,12 +25,16 @@ async function saveTriageResult() {
       return;
     }
     Object.assign(target, payload);
+    const savedSnapshot = JSON.parse(JSON.stringify(target));
     await fetchDashboardData();
     const updated = alertsData.find(a => String(a.id) === String(alertId));
     if (updated) renderDetailPanel(updated);
     const message = `[Mock] 경보 #${alertId}의 트리아지 결과를 이 브라우저에만 저장했습니다. 새로고침하면 사라집니다`;
     setStatus(`✅ ${message}`);
     showTriageToast(message);
+    if (typeof gradePracticeSubmission === "function") {
+      gradePracticeSubmission(updated || savedSnapshot, payload.verdict);
+    }
     return;
   }
 

@@ -108,6 +108,7 @@ async function fetchDashboardData(generation = pollingGeneration) {
       clearDetailPanel();
     }
     renderDashboardOverview();
+    if (typeof updatePracticeUI === "function") updatePracticeUI();
     setStatus("🟡 Mock 데이터 모드로 동작 중입니다. (백엔드 없이 테스트 가능)");
     return;
   }
@@ -224,6 +225,7 @@ function switchToMockMode() {
   clearDetailPanel();
   document.getElementById("btnMockMode").className = "px-3 py-1 rounded-md font-semibold bg-sky-600 text-white transition";
   document.getElementById("btnLiveMode").className = "px-3 py-1 rounded-md font-semibold text-slate-400 hover:text-white transition";
+  if (typeof onEducationModeChanged === "function") onEducationModeChanged();
   startPolling();
 }
 
@@ -238,5 +240,6 @@ function switchToLiveMode() {
   setStatus("⏳ Live API에서 경보를 불러오는 중입니다.");
   document.getElementById("btnLiveMode").className = "px-3 py-1 rounded-md font-semibold bg-emerald-600 text-white transition";
   document.getElementById("btnMockMode").className = "px-3 py-1 rounded-md font-semibold text-slate-400 hover:text-white transition";
+  if (typeof onEducationModeChanged === "function") onEducationModeChanged();
   startPolling();
 }

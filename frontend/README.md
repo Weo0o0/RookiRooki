@@ -31,7 +31,8 @@ frontend/
 │   ├── utils.js           # XSS 이스케이프, CLI 토큰 검증·치환, 라벨/색상 및 상태 배너 유틸
 │   ├── mock-data.js       # 기본 Mock 12건, 플레이북/분석명령 템플릿 및 데모 데이터셋 전환
 │   ├── notifications.js   # SEV1 신규/격상 감지, 웹 토스트, 알림 이력(Audit Feed), Discord 웹훅, isolate.html 링크, 임시 차단 시뮬레이션
-│   ├── alert-detail.js    # 경보 상세 메타데이터, 대응 플레이북(iptables/UFW) 및 분석 명령어 토큰 해설·복사
+│   ├── education.js       # 초보 관제사 교육 모듈 (트리아지 연습 채점·해설, Suricata 6종 룰 구문 해설, 단일 경보 MD 보고서 복사/저장)
+│   ├── alert-detail.js    # 경보 상세 메타데이터, 대응 플레이북(iptables/UFW), 분석 명령어 토큰 해설·복사 및 Suricata 룰 해설 연동
 │   ├── alerts.js          # 실시간 경보 테이블 렌더링, 검색/심각도/카테고리/판정/토폴로지 필터, 오탐(FP) 숨김 토글
 │   ├── triage.js          # 사실/추정 기반 트리아지 저장(Mock/Live PATCH) 및 침해사고 보고서(.md) 내보내기
 │   ├── visualization.js   # 공격 경로 SVG, 공격 진행 타임라인, 실습망 네트워크 구성도 토폴로지, OSI 7계층 뷰 및 확대 모달
@@ -47,6 +48,18 @@ frontend/
 
 1. `mock_demo_data.js` (`window.DEMO_REAL_ALERTS`, `window.DEMO_SYNTHETIC_ALERTS` 제공)
 2. `js/config.js` → `js/utils.js` → `js/mock-data.js`
-3. `js/notifications.js` → `js/alert-detail.js` → `js/alerts.js` → `js/triage.js`
+3. `js/notifications.js` → `js/education.js` → `js/alert-detail.js` → `js/alerts.js` → `js/triage.js`
 4. `js/visualization.js` → `js/analytics.js` → `js/api.js`
 5. `js/app.js` (진입점: 모든 모듈 핸들러 등록 및 초기 폴링 실행)
+
+## 초보 관제사 교육용 기능 (`js/education.js`)
+
+1. **트리아지 연습 채점 & 해설 모드 (Mock 모드 전용)**
+   - Mock 모드 상단 바의 **🎓 연습 채점 모드** 토글로 ON/OFF 전환할 수 있습니다.
+   - 경보를 선택해 판정(TP/FP) 후 **트리아지 결과 저장**을 누르면 즉시 `✅ 정답!` / `💡 다시 확인해 보세요` 피드백 배너와 초보자용 1~2줄 한글 근거 해설을 표시합니다.
+   - 상단 요약 배지에서 `연습 진행률(예: 3/12 완료) · 정확도(%)`를 실시간 확인할 수 있으며, **🔄 연습 초기화** 버튼으로 채점 기록과 Mock 트리아지 상태를 초기화합니다.
+   - 기본 샘플(12건)뿐 아니라 실제 녹화(181건)·합성 5일(197건) 데이터셋의 정상 검색어 오탐(`172.28.0.50/51 · /search?q=european+union+select+committee`)까지 자동 판별합니다.
+2. **매칭된 Suricata 탐지 룰 해설**
+   - 경보 상세 패널에 `rules/custom.rules` 6종(SID `1000001`~`1000006`)의 실제 룰 원문 코드 블록(복사 지원)과 구문별(`alert`, `flow`/`flags`, `http.uri`, `content`, `pcre`, `threshold`, `sid`, `metadata` 등) 1줄 한글 해설 표를 제공합니다.
+3. **단일 경보 원클릭 관제 보고서(Markdown) 복사 및 `.md` 다운로드**
+   - 경보 상세 패널의 **📄 보고서 복사(MD)** / **⬇️ 보고서 저장(.md)** 버튼으로 선택 경보의 핵심 정보, 분석가 트리아지(Fact vs Assessment), 매칭된 Suricata 룰, 대응 플레이북 요약을 실무 보고서 형식의 Markdown으로 복사하거나 `incident_report_alert_<id>.md` 파일로 즉시 다운로드합니다.

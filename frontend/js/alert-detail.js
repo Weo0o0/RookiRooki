@@ -24,6 +24,8 @@ function clearDetailPanel() {
     }
   }
   if (analysisPanel) analysisPanel.classList.add("hidden");
+  if (typeof clearSuricataRulePanel === "function") clearSuricataRulePanel();
+  if (typeof clearDetailPracticeFeedback === "function") clearDetailPracticeFeedback();
 }
 
 function renderAnalysisPanel(alert) {
@@ -166,6 +168,8 @@ function renderDetailPanel(alert) {
   document.getElementById("triageAssessment").value = alert.assessment || "";
 
   updateContainmentUI(alert);
+  if (typeof renderDetailPracticeFeedback === "function") renderDetailPracticeFeedback(alert);
+  if (typeof renderSuricataRulePanel === "function") renderSuricataRulePanel(alert);
 
   const pb = alert.playbook || {};
   document.getElementById("playbookTitle").textContent = pb.name ? `대응 플레이북: ${pb.name}` : "대응 플레이북 (CLI 안내용)";

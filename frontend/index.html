@@ -62,6 +62,27 @@
     <span id="lastUpdated" class="text-slate-500">마지막 갱신: -</span>
   </div>
 
+  <!-- 초보 관제사 교육용: 트리아지 연습 채점 모드 바 (Mock 모드 전용) -->
+  <div id="practiceControlBar" class="bg-slate-900/60 border-b border-slate-800 px-6 py-2.5">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="btnTogglePracticeMode" aria-pressed="false"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+          🎓 연습 채점 모드: OFF
+        </button>
+        <button type="button" id="btnResetPractice"
+          class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition">
+          🔄 연습 초기화
+        </button>
+        <span id="practiceSummaryBadge"
+          class="hidden px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+          연습 진행률: 0/12 완료 · 정확도 -
+        </span>
+      </div>
+      <span id="practiceDatasetHint" class="hidden text-[11px] text-slate-400"></span>
+    </div>
+  </div>
+
   <section id="liveStatusPanel" aria-label="실시간 캡처 상태" class="hidden bg-slate-900/60 border-b border-slate-800 px-6 py-4">
     <div class="max-w-[1600px] mx-auto space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -227,6 +248,8 @@
 
         <!-- 우측: 경보 상세, 트리아지, 플레이북 패널 -->
         <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-5">
+          <div id="practicePersistentBanner" class="hidden" aria-live="polite"></div>
+
           <div id="emptyDetail" class="text-center py-12 text-slate-500 text-sm">
             좌측 목록에서 경보를 선택하면 상세 분석 및 대응 플레이북이 표시됩니다.
           </div>
@@ -239,6 +262,16 @@
                 <span id="detailMitre" class="text-xs font-mono text-sky-400"></span>
               </div>
               <h3 id="detailSignature" class="text-base font-bold text-white"></h3>
+              <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                <button type="button" id="btnCopySingleReport"
+                  class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-semibold transition">
+                  📄 보고서 복사(MD)
+                </button>
+                <button type="button" id="btnDownloadSingleReport"
+                  class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-semibold transition">
+                  ⬇️ 보고서 저장(.md)
+                </button>
+              </div>
               <div class="grid grid-cols-2 gap-2 text-xs text-slate-300 bg-slate-950 p-3 rounded-lg border border-slate-800">
                 <div><span class="text-slate-500">SID:</span> <span id="detailSid" class="font-mono"></span></div>
                 <div><span class="text-slate-500">HTTP Status:</span> <span id="detailHttp" class="font-mono"></span></div>
@@ -307,6 +340,9 @@
                 트리아지 결과 저장
               </button>
 
+              <!-- 2-0. 트리아지 연습 채점 피드백 배너 (Mock 연습 모드 전용) -->
+              <div id="practiceFeedbackBanner" class="hidden" aria-live="polite"></div>
+
               <!-- 2-1. 승인 기반 임시 대응 & 알림봇 수동 발송 (Human-in-the-Loop) -->
               <div class="bg-slate-950 border border-slate-800 rounded-lg p-3 space-y-2.5">
                 <div class="flex items-center justify-between">
@@ -344,6 +380,15 @@
                 <span class="text-[11px] text-slate-500">조사 가이드 · 복사 후 터미널 수동 실행</span>
               </div>
               <div id="analysisContainer" class="space-y-3 text-xs"></div>
+            </div>
+
+            <!-- 3-2. 매칭된 Suricata 탐지 룰 해설 영역 (rules/custom.rules 6종 기준) -->
+            <div id="suricataRulePanel" class="space-y-2 hidden border-t border-slate-800 pt-4">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-violet-400">🔍 매칭된 Suricata 탐지 룰 해설</h4>
+                <span class="text-[11px] text-slate-500">rules/custom.rules 원문 · 구문별 해설</span>
+              </div>
+              <div id="suricataRuleContainer" class="space-y-2 text-xs"></div>
             </div>
           </div>
 
@@ -604,6 +649,7 @@
   <script defer src="js/utils.js"></script>
   <script defer src="js/mock-data.js"></script>
   <script defer src="js/notifications.js"></script>
+  <script defer src="js/education.js"></script>
   <script defer src="js/alert-detail.js"></script>
   <script defer src="js/alerts.js"></script>
   <script defer src="js/triage.js"></script>
