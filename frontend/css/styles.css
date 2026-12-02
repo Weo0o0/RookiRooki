@@ -35,13 +35,119 @@
   animation: layerSevPulse 1.4s ease-in-out infinite;
 }
 
+/* ==========================================
+ * 시각적 교육 인터랙션 스타일 (visual-edu.js)
+ * - 3초 패킷 공격 재현 애니메이션
+ * - X-Ray 형광펜 및 마스킹 전/후 강조
+ * - 접근성 prefers-reduced-motion 대응
+ * ========================================== */
+
+@keyframes eduDetectFlash {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px rgba(244, 63, 94, 0.75)); }
+  50% { opacity: 0.45; filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.95)); }
+}
+.edu-detect-flash {
+  animation: eduDetectFlash 0.65s ease-in-out infinite;
+}
+
+@keyframes eduSevEscalate {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.65); }
+  50% { transform: scale(1.04); box-shadow: 0 0 0 6px rgba(244, 63, 94, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+}
+.edu-sev-escalate {
+  animation: eduSevEscalate 0.9s ease-out 2;
+}
+
+@keyframes eduShieldPop {
+  0% { opacity: 0; transform: scale(0.6); }
+  70% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.edu-shield-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eduShieldPop 0.45s ease-out forwards;
+}
+
+@keyframes eduBurstPulse {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.3; }
+}
+.edu-burst-pulse {
+  animation: eduBurstPulse 0.7s ease-in-out infinite;
+}
+
+.edu-packet-mover {
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.edu-return-mover {
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.edu-progress-bar {
+  transition: width 0.85s ease-out;
+}
+
+.edu-xray-mark {
+  background: rgba(244, 63, 94, 0.28);
+  color: #fecdd3;
+  border-bottom: 2px solid #fb7185;
+  border-radius: 3px;
+  padding: 0 3px;
+  font-weight: 700;
+}
+
+.edu-xray-mark-warn {
+  background: rgba(245, 158, 11, 0.26);
+  color: #fde68a;
+  border-bottom: 2px solid #fbbf24;
+  border-radius: 3px;
+  padding: 0 3px;
+  font-weight: 700;
+}
+
+.edu-mask-exposed {
+  background: rgba(244, 63, 94, 0.28);
+  color: #fda4af;
+  border: 1px solid rgba(244, 63, 94, 0.55);
+  border-radius: 3px;
+  padding: 0 3px;
+  font-weight: 700;
+}
+
+.edu-mask-protected {
+  background: rgba(16, 185, 129, 0.25);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.55);
+  border-radius: 3px;
+  padding: 0 3px;
+  font-weight: 700;
+}
+
+.edu-threshold-line {
+  transition: left 0.12s ease-out;
+}
+
 /* 접근성: prefers-reduced-motion 설정 시 애니메이션 비활성화 */
 @media (prefers-reduced-motion: reduce) {
   .flow-line,
   .c2-blink-line,
-  .layer-pulse {
+  .layer-pulse,
+  .edu-detect-flash,
+  .edu-sev-escalate,
+  .edu-shield-pop,
+  .edu-burst-pulse {
     animation: none !important;
     stroke-dashoffset: 0 !important;
     opacity: 1 !important;
+  }
+
+  .edu-packet-mover,
+  .edu-return-mover,
+  .edu-progress-bar,
+  .edu-threshold-line {
+    transition: none !important;
   }
 }

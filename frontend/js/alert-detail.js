@@ -26,6 +26,7 @@ function clearDetailPanel() {
   if (analysisPanel) analysisPanel.classList.add("hidden");
   if (typeof clearSuricataRulePanel === "function") clearSuricataRulePanel();
   if (typeof clearDetailPracticeFeedback === "function") clearDetailPracticeFeedback();
+  if (typeof clearVisualEduPanel === "function") clearVisualEduPanel();
 }
 
 function renderAnalysisPanel(alert) {
@@ -168,6 +169,7 @@ function renderDetailPanel(alert) {
   document.getElementById("triageAssessment").value = alert.assessment || "";
 
   updateContainmentUI(alert);
+  if (typeof renderVisualEduPanel === "function") renderVisualEduPanel(alert);
   if (typeof renderDetailPracticeFeedback === "function") renderDetailPracticeFeedback(alert);
   if (typeof renderSuricataRulePanel === "function") renderSuricataRulePanel(alert);
 
